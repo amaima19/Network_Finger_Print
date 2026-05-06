@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetPrint | Network Fingerprint & Profiler</title>
+    <meta name="description" content="Educational tool for capturing and analyzing network fingerprints of websites.">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <header>
+        <div class="container">
+            <div class="logo">
+                <span class="icon">📡</span>
+                <h1>Net<span>Print</span></h1>
+            </div>
+            <p class="subtitle">Network Fingerprint Generator & Behavior Profiler</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Control Panel -->
+        <section class="glass control-panel">
+            <div class="mode-selector">
+                <button id="mode-single" class="active">Single URL Analysis</button>
+                <button id="mode-compare">Comparison Mode</button>
+            </div>
+
+            <div id="single-input-group" class="input-group">
+                <input type="text" id="url-input" placeholder="https://example.com" autocomplete="off">
+                <button id="analyze-btn">Analyze Traffic</button>
+            </div>
+
+            <div id="compare-input-group" class="input-group hidden">
+                <input type="text" id="url1-input" placeholder="URL 1: https://google.com">
+                <input type="text" id="url2-input" placeholder="URL 2: https://youtube.com">
+                <button id="compare-btn">Compare Sites</button>
+            </div>
+            
+            <div id="status-indicator" class="hidden">
+                <div class="spinner"></div>
+                <span id="status-text">Sniffing packets... (10s)</span>
+            </div>
+            
+            <p id="error-message" class="error hidden"></p>
+        </section>
+
+        <!-- Results Display -->
+        <div id="results-container" class="hidden">
+            <!-- Summary Cards Area -->
+            <div id="cards-grid" class="cards-grid">
+                <!-- Cards will be injected here -->
+            </div>
+
+            <!-- Visualizations Area -->
+            <div class="visualizations-section">
+                <div class="chart-row">
+                    <div class="glass chart-container" id="proto-container-1">
+                        <h3 id="proto-label-1">Protocol Distribution</h3>
+                        <canvas id="protocolChart"></canvas>
+                    </div>
+                    <div class="glass chart-container hidden" id="proto-container-2">
+                        <h3 id="proto-label-2">Protocol Distribution (Site 2)</h3>
+                        <canvas id="protocolChart2"></canvas>
+                    </div>
+                    <div class="glass chart-container">
+                        <h3>Packet Size Distribution</h3>
+                        <canvas id="sizeHistogram"></canvas>
+                    </div>
+                </div>
+                <div class="glass chart-container full-width">
+                    <h3>Traffic Timeline (Bytes/sec)</h3>
+                    <canvas id="timelineChart"></canvas>
+                </div>
+            </div>
+            
+            <!-- Comparison Diff Area -->
+            <div id="diff-section" class="glass hidden">
+                <h3>Comparative Insights</h3>
+                <div id="diff-grid" class="diff-grid">
+                    <!-- Diff winner cards injected here -->
+                </div>
+                
+                <div class="comparison-table-wrapper">
+                    <table id="comparison-table">
+                        <thead>
+                            <tr id="table-header">
+                                <th>Metric</th>
+                                <!-- Site names will be injected here -->
+                            </tr>
+                        </thead>
+                        <tbody id="table-body">
+                            <!-- Comparison rows will be injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <section class="educational-note glass">
+            <h3>How it works</h3>
+            <p>NetPrint captures the "conversational style" of a website. By measuring how many packets are sent, their size, and timing, we can create a unique behavioral signature. Streaming sites like YouTube show large, frequent TCP packets, while static sites show small bursts and then silence.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 NetPrint Educational Networking Tool</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
